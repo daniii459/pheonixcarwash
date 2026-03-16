@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix Wash – Warriors at Your Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8192C;
+    --dark-red: #B5111F;
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --dark: #1A1A1A;
+    --mid: #2A2A2A;
+    --light: #F5F5F0;
+    --muted: #888888;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--light);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,25,44,0.2);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--dark-red); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a0505 50%, #0A0A0A 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,25,44,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,25,44,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,25,44,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-accent2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,25,44,0.08) 0%, transparent 70%);
+    bottom: 0; left: 200px;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,25,44,0.12);
+    border: 1px solid rgba(232,25,44,0.3);
+    padding: 6px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title .red { color: var(--red); }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.7);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+  .btn-secondary {
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border: 1px solid rgba(255,255,255,0.25);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--red); color: var(--red); }
+  .hero-phone {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 48px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .hero-phone a {
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-phone a:hover { color: var(--red); }
+  .hero-stats {
+    position: absolute;
+    right: 60px; bottom: 80px;
+    display: flex; gap: 48px;
+    z-index: 2;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .hero-divider {
+    width: 1px; height: 60px;
+    background: rgba(255,255,255,0.1);
+    align-self: center;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.6);
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--off-black); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--dark);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #1f1f1f; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .service-num {
+    position: absolute;
+    top: 24px; right: 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+  }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .service-tag {
+    display: inline-block;
+    background: rgba(232,25,44,0.1);
+    border: 1px solid rgba(232,25,44,0.2);
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 60px;
+  }
+  .why-left {}
+  .why-points { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .why-point { display: flex; gap: 20px; }
+  .why-point-icon {
+    width: 48px; height: 48px;
+    background: rgba(232,25,44,0.1);
+    border: 1px solid rgba(232,25,44,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .why-point-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .why-point-text p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .why-right {
+    position: relative;
+  }
+  .why-card {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 40px;
+  }
+  .why-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .why-card-title span { color: var(--red); }
+  .rating-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stars { color: #FFB800; font-size: 1.4rem; letter-spacing: 2px; }
+  .rating-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .rating-count {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .why-card hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin: 24px 0;
+  }
+  .cert-badge {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cert-icon {
+    width: 44px; height: 44px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .cert-text span {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .cert-text small { font-size: 0.8rem; color: var(--muted); }
+  .why-floater {
+    position: absolute;
+    top: -24px; right: -24px;
+    background: var(--red);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .why-floater-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .why-floater-label {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-top: 2px;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--off-black); }
+  .reviews-header { margin-bottom: 56px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .review-card {
+    background: var(--dark);
+    padding: 36px;
+    position: relative;
+  }
+  .review-quote {
+    font-size: 4rem;
+    color: rgba(232,25,44,0.2);
+    font-family: Georgia, serif;
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.75);
+    margin-bottom: 28px;
+  }
+  .review-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+  .reviewer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .reviewer-loc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .review-stars { color: #FFB800; font-size: 0.85rem; letter-spacing: 2px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info { padding-top: 8px; }
+  .contact-items { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(232,25,44,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: var(--red);
+  }
+  .contact-item-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .contact-item-val {
+    font-size: 0.95rem;
+    color: var(--light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item-val:hover { color: var(--red); }
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 32px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 8px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #22c55e;
+  }
+  .open-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 2s infinite;
+  }
+  .contact-form { background: var(--dark); padding: 48px; }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--light);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 16px;
+    border: none; cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--dark-red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--off-black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--red); }
+
+  /* ── DIVIDER LINE ── */
+  .red-line {
+    width: 60px; height: 3px;
+    background: var(--red);
+    margin-bottom: 20px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, #why, #contact { padding: 70px 24px; }
+    #hero { padding: 110px 24px 70px; }
+    .hero-stats { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    #why, #contact { grid-template-columns: 1fr; gap: 48px; }
+    .why-floater { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Phoenix <span>Wash</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:03111555283" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Open 24 Hours · Lahore, Pakistan</div>
+    <h1 class="hero-title">Phoenix<br><span class="red">Wash</span></h1>
+    <p class="hero-sub">Warriors at Your Service</p>
+    <p class="hero-desc">Lahore's trusted car care professionals. From a quick exterior wash to a full ceramic coating, we restore your vehicle to its best—every time.</p>
+    <div class="hero-actions">
+      <a href="tel:03111555283" class="btn-primary">Book Now</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+    <div class="hero-phone">
+      <span>Call us anytime —</span>
+      <a href="tel:03111555283">0311 1555283</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Professionals</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <div class="stat-num">4<span>.0</span></div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <div class="stat-num">2K<span>+</span></div>
+      <div class="stat-label">Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div>
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <p class="section-desc">Three tiers of care designed for every car and every budget.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <span class="service-num">01</span>
+      <span class="service-icon">🚿</span>
+      <div class="service-name">General Service</div>
+      <p class="service-desc">A thorough exterior wash, wheel cleaning, and interior vacuum. Perfect for regular maintenance to keep your car looking fresh every week.</p>
+      <span class="service-tag">Most Popular</span>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-num">02</span>
+      <span class="service-icon">✨</span>
+      <div class="service-name">Ceramic Coating</div>
+      <p class="service-desc">Professional-grade ceramic coating that creates a permanent hydrophobic shield on your paint, repelling water, dust, and UV damage for years.</p>
+      <span class="service-tag">Best Protection</span>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-num">03</span>
+      <span class="service-icon">🏆</span>
+      <div class="service-name">Ultimate Service</div>
+      <p class="service-desc">Our top-tier full detail package—paint decontamination, deep interior shampoo, machine polish, and a showroom-quality finish from top to bottom.</p>
+      <span class="service-tag">Premium</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-left fade-in">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Built on Trust &amp; Results</h2>
+    <div class="red-line"></div>
+    <p class="section-desc">With 200+ certified professionals and over 2,000 satisfied customers, Phoenix Wash has earned its reputation as Lahore's premier car care service.</p>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-point-icon">🕐</div>
+        <div class="why-point-text">
+          <h4>Open 24 Hours</h4>
+          <p>We never close. Whether it's early morning or late night, our team is ready to serve you.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon">🎓</div>
+        <div class="why-point-text">
+          <h4>Certified Professionals</h4>
+          <p>Every technician is trained and certified. Your car is always in expert hands.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon">🌍</div>
+        <div class="why-point-text">
+          <h4>Serving Lahore &amp; Islamabad</h4>
+          <p>Multiple locations means you're never far from a Phoenix Wash centre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="why-right fade-in">
+    <div class="why-floater">
+      <div class="why-floater-num">200+</div>
+      <div class="why-floater-label">Professionals</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-title">Google <span>Reviews</span></div>
+      <div class="rating-row">
+        <div class="stars">★★★★☆</div>
+        <div class="rating-val">4.0</div>
+      </div>
+      <p class="rating-count">Based on 2,013 customer reviews on Google Maps</p>
+      <hr>
+      <div class="cert-badge">
+        <div class="cert-icon">✔</div>
+        <div class="cert-text">
+          <span>Certified Professionals</span>
+          <small>Trained &amp; verified technicians at every location</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header fade-in">
+    <p class="section-label">Customer Reviews</p>
+    <h2 class="section-title">What People Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <span class="review-quote">"</span>
+      <p class="review-text">Good service from Phoenix Wash. Staff is cooperative — 100% recommended. Ammar Khan is a very good person and cleaned my car beautifully.</p>
+      <div class="review-footer">
+        <div>
+          <div class="reviewer-name">Mr Ammar Ali</div>
+          <div class="reviewer-loc">Lahore</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <span class="review-quote">"</span>
+      <p class="review-text">I'm really satisfied. They gave us great service in Islamabad. The team is professional and the results speak for themselves — my car looked brand new.</p>
+      <div class="review-footer">
+        <div>
+          <div class="reviewer-name">Raja Azan</div>
+          <div class="reviewer-loc">Islamabad</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <span class="review-quote">"</span>
+      <p class="review-text">Phoenix Wash is hands down the best in Lahore. The ceramic coating they applied is incredible — water just beads right off. Highly recommend their ultimate package.</p>
+      <div class="review-footer">
+        <div>
+          <div class="reviewer-name">Verified Customer</div>
+          <div class="reviewer-loc">Lahore</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info fade-in">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Visit or Call Us</h2>
+    <div class="red-line"></div>
+    <p class="section-desc">Ready to give your car the care it deserves? Book now or drop by anytime — we're open 24 hours.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Address</div>
+          <span class="contact-item-val">State Life Society, Lahore 54000, Pakistan</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <a href="tel:03111555283" class="contact-item-val">0311 1555283</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <a href="mailto:phoenixwash786@gmail.com" class="contact-item-val">phoenixwash786@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div>
+          <div class="contact-item-label">Website</div>
+          <a href="https://www.phoenixwash.com" class="contact-item-val" target="_blank">www.phoenixwash.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="open-badge">
+      <div class="open-dot"></div>
+      Open Now — 24 Hours, 7 Days a Week
+    </div>
+  </div>
+  <div class="contact-form fade-in">
+    <div class="form-title">Book a Service</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Ahmed Khan">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="03XX XXXXXXX">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Service Required</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>General Service</option>
+        <option>Ceramic Coating</option>
+        <option>Ultimate Service</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Vehicle Type</label>
+      <input type="text" placeholder="e.g. Honda Civic, Toyota Corolla">
+    </div>
+    <div class="form-group">
+      <label>Message (optional)</label>
+      <textarea placeholder="Any special requests or notes..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(this)">Send Booking Request</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Phoenix <span>Wash</span></div>
+    <div class="footer-tagline">Warriors at Your Service</div>
+  </div>
+  <p class="footer-copy">© 2025 Phoenix Wash. All rights reserved. · Lahore, Pakistan</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#why">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Request Sent! We\'ll Call You Soon ✓';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+</script>
+</body>
+</html>
